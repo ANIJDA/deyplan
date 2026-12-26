@@ -1,0 +1,3068 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>داشبورد مطالعه زنان — دی ۱۴۰۵</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310b981'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23ffffff' stroke-width='4.5'/%3E%3Cpath d='M32 20v13l8 5' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-soft: #111827;
+      --card: #161f33;
+      --card-hover: #1d2842;
+      --border: rgba(148, 163, 184, 0.14);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-glow: rgba(16, 185, 129, 0.35);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --orange: #fb923c;
+      --orange-soft: rgba(251, 146, 60, 0.14);
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-soft: #e2e8f0;
+      --card: #ffffff;
+      --card-hover: #f8fafc;
+      --border: rgba(15, 23, 42, 0.09);
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.1);
+      --accent-glow: rgba(5, 150, 105, 0.22);
+      --blue: #0284c7;
+      --blue-soft: rgba(2, 132, 199, 0.1);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124, 58, 237, 0.1);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.1);
+      --orange: #ea580c;
+      --orange-soft: rgba(234, 88, 12, 0.1);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding-bottom: 64px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Top Navbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 6px 16px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--card-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--accent) 88%, #fff);
+    }
+
+    .btn-ghost {
+      background: transparent;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: 10px;
+    }
+
+    .btn-icon {
+      padding: 8px 10px;
+    }
+
+    /* View Tabs */
+    .tabs {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Day Strip */
+    .day-strip-wrap {
+      margin: 14px 0 18px;
+      position: relative;
+    }
+
+    .day-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    .day-pill {
+      flex: 0 0 auto;
+      min-width: 72px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .day-pill:hover {
+      border-color: var(--accent);
+      background: var(--card-hover);
+    }
+
+    .day-pill.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .day-pill.is-today::after {
+      content: 'امروز';
+      position: absolute;
+      top: -8px;
+      font-size: 0.63rem;
+      font-weight: 700;
+      background: var(--accent);
+      color: #fff;
+      padding: 1px 6px;
+      border-radius: 99px;
+    }
+
+    .day-pill .wd {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .day-pill .dt {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .day-pill .dot-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .type-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-study { background: var(--blue); }
+    .dot-intensive { background: var(--purple); }
+    .dot-gym { background: var(--accent); }
+    .dot-shift { background: var(--red); }
+    .dot-postshift { background: var(--orange); }
+    .dot-milestone { background: var(--amber); }
+
+    .pill-done {
+      font-size: 0.68rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Layout Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Timer Card */
+    .timer-card {
+      position: sticky;
+      top: 76px;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .timer-card {
+        position: static;
+      }
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .preset-btn {
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .preset-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .timer-ring-wrap {
+      position: relative;
+      width: 224px;
+      height: 224px;
+      margin: 6px auto 14px;
+      display: grid;
+      place-items: center;
+    }
+
+    .timer-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: 10;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 10;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s linear, stroke 0.25s ease;
+    }
+
+    .timer-center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .timer-digits {
+      font-size: 3rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+      line-height: 1.1;
+      direction: ltr;
+    }
+
+    .timer-status {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .active-block-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      text-align: right;
+    }
+
+    .active-block-box .lbl {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .active-block-box .val {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sound-row {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Day Hero */
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .day-title-group h2 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+
+    .badge-study { background: var(--blue-soft); color: var(--blue); }
+    .badge-intensive { background: var(--purple-soft); color: var(--purple); }
+    .badge-gym { background: var(--accent-soft); color: var(--accent); }
+    .badge-shift { background: var(--red-soft); color: var(--red); }
+    .badge-postshift { background: var(--orange-soft); color: var(--orange); }
+    .badge-milestone { background: var(--amber-soft); color: var(--amber); }
+
+    .day-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .meta-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 12px;
+    }
+
+    .meta-box .k {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .meta-box .v {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border-right: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 0.83rem;
+      margin-bottom: 16px;
+    }
+
+    .callout.shift-callout {
+      background: var(--red-soft);
+      border-right-color: var(--red);
+    }
+
+    /* Progress Bars */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      background: var(--bg-soft);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--blue));
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    /* Blocks List */
+    .section-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin: 14px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .blocks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .block-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      transition: all 0.18s ease;
+    }
+
+    .block-item:hover {
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    }
+
+    .block-item.active-running {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .block-item.done {
+      opacity: 0.65;
+    }
+
+    .block-item.done .block-title {
+      text-decoration: line-through;
+    }
+
+    .block-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .check-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid var(--text-muted);
+      background: transparent;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 0.82rem;
+      transition: all 0.15s ease;
+    }
+
+    .block-item.done .check-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .block-info {
+      min-width: 0;
+    }
+
+    .block-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .block-sub {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 3px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .phase-tag {
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.7rem;
+    }
+
+    .phase-ref { background: var(--blue-soft); color: var(--blue); }
+    .phase-qb { background: var(--purple-soft); color: var(--purple); }
+    .phase-rev { background: var(--amber-soft); color: var(--amber); }
+    .phase-custom { background: var(--accent-soft); color: var(--accent); }
+
+    .block-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* QB Counter & Habitica */
+    .tools-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .tools-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mini-panel {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+    }
+
+    .mini-panel h4 {
+      font-size: 0.84rem;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .qb-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .input {
+      font-family: inherit;
+      font-size: 0.84rem;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      outline: none;
+    }
+
+    .input:focus {
+      border-color: var(--accent);
+    }
+
+    .notes-area {
+      width: 100%;
+      min-height: 76px;
+      resize: vertical;
+      margin-top: 8px;
+    }
+
+    .add-block-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .add-block-form input[type="text"] {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .add-block-form input[type="number"] {
+      width: 78px;
+    }
+
+    /* Roadmap View */
+    .hidden {
+      display: none !important;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card .label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .stat-card .value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 12px;
+    }
+
+    .road-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .road-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .road-card.is-today {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .road-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .road-date {
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+
+    .road-chapters {
+      font-size: 0.82rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .road-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--card);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      z-index: 100;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.28s ease;
+      max-width: 92vw;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    .footer-bar {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">⏱</div>
+        <div>
+          <h1>برنامه مطالعه زنان — دی ۱۴۰۵</h1>
+          <p>بکمن ۲۰۲۴ + بانک تست QB • خودکار بر اساس تاریخ روز</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" id="tabToday" onclick="switchView('daily')">برنامه روزانه</button>
+          <button class="tab-btn" id="tabRoadmap" onclick="switchView('roadmap')">رودمپ کل ماه</button>
+        </div>
+        <button class="btn btn-sm" onclick="jumpToToday()" title="بازگشت به برنامه امروز">📍 امروز</button>
+        <button class="btn btn-icon" id="themeToggle" onclick="toggleTheme()" title="تغییر تم روشن/تاریک">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Horizontal Day Strip -->
+    <div class="day-strip-wrap" id="dayStripWrap">
+      <div class="day-strip" id="dayStrip"></div>
+    </div>
+
+    <!-- DAILY WORKSPACE VIEW -->
+    <section id="dailyView" class="workspace-grid">
+      <!-- Left/Sticky Column: Pomodoro Timer -->
+      <aside class="card timer-card">
+        <div class="preset-row">
+          <button class="preset-btn" data-min="5" data-label="استارت ۵ دقیقه‌ای (ضدفلج)" onclick="setPreset(5, 'استارت ۵ دقیقه‌ای (ضدفلج)', false)">🚀 استارت ۵دق</button>
+          <button class="preset-btn active" data-min="25" data-label="پومودورو استاندارد" onclick="setPreset(25, 'پومودورو استاندارد', false)">🍅 ۲۵ دق</button>
+          <button class="preset-btn" data-min="20" data-label="مرور کشیک" onclick="setPreset(20, 'مرور کشیک', false)">🏥 ۲۰ دق</button>
+          <button class="preset-btn" data-min="5" data-label="استراحت کوتاه" onclick="setPreset(5, 'استراحت کوتاه', true)">☕ استراحت ۵دق</button>
+          <button class="preset-btn" data-min="15" data-label="استراحت بلند / وقفه فعال" onclick="setPreset(15, 'استراحت بلند / وقفه فعال', true)">🚶 ۱۵ دق</button>
+        </div>
+
+        <div class="timer-ring-wrap">
+          <svg class="timer-svg" viewBox="0 0 220 220">
+            <circle class="ring-bg" cx="110" cy="110" r="98"></circle>
+            <circle class="ring-progress" id="ringProgress" cx="110" cy="110" r="98" stroke-dasharray="615.75" stroke-dashoffset="0"></circle>
+          </svg>
+          <div class="timer-center">
+            <div class="timer-digits" id="timerDisplay">25:00</div>
+            <div class="timer-status" id="timerStatus">آماده شروع</div>
+          </div>
+        </div>
+
+        <div class="active-block-box">
+          <span class="lbl">بلوک فعال در تایمر:</span>
+          <div class="val" id="activeBlockLabel">پومودورو استاندارد (یک بلوک انتخاب کنید)</div>
+        </div>
+
+        <div class="timer-controls">
+          <button class="btn btn-primary" id="startPauseBtn" onclick="toggleTimer()">▶ شروع تایمر</button>
+          <button class="btn" onclick="resetTimer()">↺ ریست</button>
+          <button class="btn btn-sm" id="completeActiveBtn" onclick="completeActiveBlock()" style="display:none;">✓ تکمیل بلوک</button>
+        </div>
+
+        <div class="sound-row">
+          <label class="switch">
+            <input type="checkbox" id="soundToggle" checked onchange="saveSettings()" />
+            <span>صدای زنگ پایان بلوک</span>
+          </label>
+          <button class="btn btn-sm btn-ghost" onclick="playChime()">🔊 تست صدا</button>
+        </div>
+      </aside>
+
+      <!-- Right Column: Today's Schedule & Blocks -->
+      <div class="card" id="dayCard">
+        <div class="day-header">
+          <div class="day-title-group">
+            <h2 id="dayHeading">—</h2>
+            <p id="daySubDate" style="font-size:0.8rem;color:var(--text-muted);margin-top:2px;"></p>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-sm" onclick="stepDay(-1)">← روز قبل</button>
+            <button class="btn btn-sm" onclick="stepDay(1)">روز بعد →</button>
+          </div>
+        </div>
+
+        <div class="day-meta-grid" id="dayMetaGrid"></div>
+
+        <div class="callout" id="dayCallout"></div>
+
+        <div class="progress-header">
+          <span style="font-weight:700;">پیشرفت بلوک‌های امروز</span>
+          <span id="dayProgressText" style="color:var(--accent);font-weight:700;">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="dayProgressBar" style="width:0%"></div>
+        </div>
+
+        <div class="section-title">
+          <span>📋 بلوک‌های مطالعاتی</span>
+          <span id="totalMinutesBadge" style="font-size:0.76rem;color:var(--text-muted);font-weight:600;"></span>
+        </div>
+
+        <div class="blocks-list" id="blocksList"></div>
+
+        <form class="add-block-form" onsubmit="addCustomBlock(event)">
+          <input type="text" class="input" id="customBlockTitle" placeholder="افزودن بلوک دلخواه برای امروز..." required />
+          <input type="number" class="input" id="customBlockMin" value="25" min="5" max="120" title="مدت به دقیقه" />
+          <button type="submit" class="btn btn-sm">+ افزودن</button>
+        </form>
+
+        <div class="tools-row">
+          <div class="mini-panel" id="qbPanel">
+            <h4>
+              <span>🎯 شمارنده تست QB امروز</span>
+              <span id="qbCounterLabel" style="color:var(--purple);">0 / 0</span>
+            </h4>
+            <div class="progress-track" style="margin-bottom:8px;height:7px;">
+              <div class="progress-fill" id="qbProgressBar" style="width:0%;background:var(--purple);"></div>
+            </div>
+            <div class="qb-controls">
+              <button class="btn btn-sm" onclick="adjustQB(5)">+۵</button>
+              <button class="btn btn-sm" onclick="adjustQB(10)">+۱۰</button>
+              <button class="btn btn-sm" onclick="adjustQB(20)">+۲۰</button>
+              <button class="btn btn-sm" onclick="adjustQB(-5)">-۵</button>
+              <button class="btn btn-sm btn-ghost" onclick="setQBTargetDone()">✓ کامل</button>
+            </div>
+          </div>
+
+          <div class="mini-panel">
+            <h4>
+              <span>📝 یادداشت روزانه و هبیتیکا</span>
+              <label class="switch" style="font-size:0.75rem;color:var(--accent);">
+                <input type="checkbox" id="habiticaCheck" onchange="toggleHabitica()" />
+                <span>ثبت در Habitica</span>
+              </label>
+            </h4>
+            <textarea class="input notes-area" id="dayNotes" placeholder="شماره تست‌های غلط، صفحات باقی‌مانده یا نکات مهم امروز..." oninput="saveNote()"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MONTHLY ROADMAP VIEW -->
+    <section id="roadmapView" class="hidden">
+      <div class="stats-grid" id="monthlyStats"></div>
+
+      <div class="filter-row">
+        <button class="btn btn-sm btn-primary" data-filter="all" onclick="setFilter('all', this)">همه روزها (۲۶ روز)</button>
+        <button class="btn btn-sm" data-filter="remaining" onclick="setFilter('remaining', this)">ناتمام</button>
+        <button class="btn btn-sm" data-filter="shift" onclick="setFilter('shift', this)">🔴 کشیک‌ها</button>
+        <button class="btn btn-sm" data-filter="gym" onclick="setFilter('gym', this)">🟢 روزهای تمرین</button>
+        <button class="btn btn-sm" data-filter="intensive" onclick="setFilter('intensive', this)">🟣 روزهای پربازده</button>
+      </div>
+
+      <div class="roadmap-grid" id="roadmapGrid"></div>
+    </section>
+
+    <!-- Footer Backup Bar -->
+    <footer class="footer-bar">
+      <div>ذخیره‌سازی خودکار روی مرورگر (LocalStorage) • آماده برای GitHub Pages</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" onclick="exportBackup()">⬇ دانلود بکاپ (JSON)</button>
+        <label class="btn btn-sm" style="cursor:pointer;">
+          ⬆ بازیابی بکاپ
+          <input type="file" accept=".json" onchange="importBackup(event)" style="display:none;" />
+        </label>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SCHEDULE = [
+  {
+    "iso": "2026-12-26",
+    "shamsi": "۵ دی ۱۴۰۵",
+    "shortDate": "۵ دی",
+    "weekday": "شنبه",
+    "type": "study",
+    "typeLabel": "مطالعه عادی",
+    "timeWindow": "۱۶:۰۰ تا ۱۹:۳۰",
+    "chapters": "بکمن ۲۰۲۴: فصل ۵ و نیمه اول فصل ۶",
+    "qbTarget": 80,
+    "review": "",
+    "note": "روش اجرا: استارت ۵ دقیقه‌ای، بلوک‌های ۲۵ دقیقه‌ای و ثبت در هبیتیکا.",
+    "blocks": [
+      {
+        "id": "d05-1",
+        "title": "مطالعه رفرنس: فصل ۵ بکمن (بخش اول)",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d05-2",
+        "title": "تکمیل فصل ۵ بکمن + نکات کلیدی",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d05-3",
+        "title": "مطالعه رفرنس: نیمه اول فصل ۶ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d05-4",
+        "title": "تست‌زنی سرعتی QB (تست ۱ تا ۲۰ — بدون درسنامه)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d05-5",
+        "title": "تست‌زنی سرعتی QB (تست ۲۱ تا ۴۰)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d05-6",
+        "title": "تست‌زنی سرعتی QB (تست ۴۱ تا ۶۰)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d05-7",
+        "title": "تست‌زنی سرعتی QB (تست ۶۱ تا ۸۰) + ثبت در هبیتیکا",
+        "phase": "تست QB",
+        "duration": 25
+      }
+    ]
+  },
+  {
+    "iso": "2026-12-27",
+    "shamsi": "۶ دی ۱۴۰۵",
+    "shortDate": "۶ دی",
+    "weekday": "یکشنبه",
+    "type": "gym",
+    "typeLabel": "روز تمرین ورزشی",
+    "timeWindow": "۱۶:۰۰ تا ۱۸:۳۰",
+    "chapters": "بکمن ۲۰۲۴: نیمه دوم فصل ۶ و فصل ۷",
+    "qbTarget": 81,
+    "review": "",
+    "note": "روز تمرین ورزشی — بازه مطالعه فشرده‌تر و متمرکز تنظیم شده است.",
+    "blocks": [
+      {
+        "id": "d06-1",
+        "title": "مطالعه رفرنس: نیمه دوم فصل ۶ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d06-2",
+        "title": "مطالعه رفرنس: فصل ۷ بکمن (بخش اول)",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d06-3",
+        "title": "تکمیل فصل ۷ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d06-4",
+        "title": "تست‌زنی سرعتی QB (تست ۱ تا ۲۷)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d06-5",
+        "title": "تست‌زنی سرعتی QB (تست ۲۸ تا ۵۴)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d06-6",
+        "title": "تست‌زنی سرعتی QB (تست ۵۵ تا ۸۱) + ثبت در هبیتیکا",
+        "phase": "تست QB",
+        "duration": 25
+      }
+    ]
+  },
+  {
+    "iso": "2026-12-28",
+    "shamsi": "۷ دی ۱۴۰۵",
+    "shortDate": "۷ دی",
+    "weekday": "دوشنبه",
+    "type": "study",
+    "typeLabel": "مطالعه + مرور ژنیکوما",
+    "timeWindow": "۱۶:۰۰ تا ۱۹:۳۰",
+    "chapters": "بکمن ۲۰۲۴: فصل‌های ۸ و ۱۰",
+    "qbTarget": 68,
+    "review": "مرور هفتگی جزوه ژنیکوما",
+    "note": "پس از تست‌زنی، یک بلوک اختصاصی برای مرور هفتگی جزوه ژنیکوما در نظر گرفته شده است.",
+    "blocks": [
+      {
+        "id": "d07-1",
+        "title": "مطالعه رفرنس: فصل ۸ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d07-2",
+        "title": "مطالعه رفرنس: فصل ۱۰ بکمن (بخش اول)",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d07-3",
+        "title": "تکمیل فصل ۱۰ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d07-4",
+        "title": "تست‌زنی سرعتی QB (تست ۱ تا ۲۳)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d07-5",
+        "title": "تست‌زنی سرعتی QB (تست ۲۴ تا ۴۶)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d07-6",
+        "title": "تست‌زنی سرعتی QB (تست ۴۷ تا ۶۸)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d07-7",
+        "title": "مرور هفتگی جزوه ژنیکوما + ثبت در هبیتیکا",
+        "phase": "مرور",
+        "duration": 25
+      }
+    ]
+  },
+  {
+    "iso": "2026-12-29",
+    "shamsi": "۸ دی ۱۴۰۵",
+    "shortDate": "۸ دی",
+    "weekday": "سه‌شنبه",
+    "type": "shift",
+    "typeLabel": "کشیک دوبل سنگین",
+    "timeWindow": "زمان‌های خالی (۳۰ تا ۶۰ دق)",
+    "chapters": "بدون مطالعه رفرنس بکمن",
+    "qbTarget": 0,
+    "review": "مرور سبک عددنامه مامایی",
+    "note": "روز کشیک دوبل سنگین زنان — مطالعه رفرنس حذف است؛ فقط تداوم حداقلی با مرور عددنامه در اوقات خالی.",
+    "blocks": [
+      {
+        "id": "d08-1",
+        "title": "مرور سبک عددنامه مامایی — پارت ۱",
+        "phase": "مرور",
+        "duration": 20
+      },
+      {
+        "id": "d08-2",
+        "title": "مرور سبک عددنامه مامایی — پارت ۲",
+        "phase": "مرور",
+        "duration": 20
+      },
+      {
+        "id": "d08-3",
+        "title": "مرور سریع اعداد کلیدی و ثبت تداوم در هبیتیکا",
+        "phase": "مرور",
+        "duration": 15
+      }
+    ]
+  },
+  {
+    "iso": "2026-12-30",
+    "shamsi": "۹ دی ۱۴۰۵",
+    "shortDate": "۹ دی",
+    "weekday": "چهارشنبه",
+    "type": "study",
+    "typeLabel": "مطالعه عادی",
+    "timeWindow": "۱۶:۰۰ تا ۱۹:۳۰",
+    "chapters": "بکمن ۲۰۲۴: فصل‌های ۱۱ و ۱۲",
+    "qbTarget": 64,
+    "review": "",
+    "note": "بازگشت به روتین بعد از کشیک دوبل با حجم متعادل و تست‌زنی خالص.",
+    "blocks": [
+      {
+        "id": "d09-1",
+        "title": "مطالعه رفرنس: فصل ۱۱ بکمن (بخش اول)",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d09-2",
+        "title": "تکمیل فصل ۱۱ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d09-3",
+        "title": "مطالعه رفرنس: فصل ۱۲ بکمن (بخش اول)",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d09-4",
+        "title": "تکمیل فصل ۱۲ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d09-5",
+        "title": "تست‌زنی سرعتی QB (تست ۱ تا ۲۲)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d09-6",
+        "title": "تست‌زنی سرعتی QB (تست ۲۳ تا ۴۳)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d09-7",
+        "title": "تست‌زنی سرعتی QB (تست ۴۴ تا ۶۴) + ثبت در هبیتیکا",
+        "phase": "تست QB",
+        "duration": 25
+      }
+    ]
+  },
+  {
+    "iso": "2026-12-31",
+    "shamsi": "۱۰ دی ۱۴۰۵",
+    "shortDate": "۱۰ دی",
+    "weekday": "پنجشنبه",
+    "type": "intensive",
+    "typeLabel": "مطالعه پربازده",
+    "timeWindow": "۱۵:۰۰ تا ۱۹:۳۰",
+    "chapters": "بکمن ۲۰۲۴: فصل‌های ۹ و ۱۳",
+    "qbTarget": 110,
+    "review": "",
+    "note": "پنجشنبه با ظرفیت بالا (۱۱۰ تست QB). پس از بلوک ۴ یک استراحت ۱۵ دقیقه‌ای بگیرید.",
+    "blocks": [
+      {
+        "id": "d10-1",
+        "title": "مطالعه رفرنس: فصل ۹ بکمن (بخش اول)",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d10-2",
+        "title": "تکمیل فصل ۹ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d10-3",
+        "title": "مطالعه رفرنس: فصل ۱۳ بکمن (بخش اول)",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d10-4",
+        "title": "تکمیل فصل ۱۳ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d10-5",
+        "title": "تست‌زنی سرعتی QB (تست ۱ تا ۲۲)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d10-6",
+        "title": "تست‌زنی سرعتی QB (تست ۲۳ تا ۴۴)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d10-7",
+        "title": "تست‌زنی سرعتی QB (تست ۴۵ تا ۶۶)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d10-8",
+        "title": "تست‌زنی سرعتی QB (تست ۶۷ تا ۸۸)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d10-9",
+        "title": "تست‌زنی سرعتی QB (تست ۸۹ تا ۱۱۰) + ثبت در هبیتیکا",
+        "phase": "تست QB",
+        "duration": 25
+      }
+    ]
+  },
+  {
+    "iso": "2027-01-01",
+    "shamsi": "۱۱ دی ۱۴۰۵",
+    "shortDate": "۱۱ دی",
+    "weekday": "جمعه",
+    "type": "intensive",
+    "typeLabel": "جمعه پربازده + Zone 2",
+    "timeWindow": "۱۴:۰۰ تا ۱۹:۰۰",
+    "chapters": "بکمن ۲۰۲۴: فصل‌های ۱۴، ۱۵ و ۱۷",
+    "qbTarget": 87,
+    "review": "مرور هفتگی جزوه ژنیکوما",
+    "note": "جمعه پربازده — بین فاز ۱ (رفرنس) و فاز ۲ (تست) وقفه فعال برای پیاده‌روی کاردیو Zone 2 قرار دهید.",
+    "blocks": [
+      {
+        "id": "d11-1",
+        "title": "مطالعه رفرنس: فصل ۱۴ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d11-2",
+        "title": "مطالعه رفرنس: فصل ۱۵ بکمن (بخش اول)",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d11-3",
+        "title": "تکمیل فصل ۱۵ + شروع فصل ۱۷ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d11-4",
+        "title": "تکمیل فصل ۱۷ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d11-5",
+        "title": "تست‌زنی سرعتی QB (تست ۱ تا ۲۲)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d11-6",
+        "title": "تست‌زنی سرعتی QB (تست ۲۳ تا ۴۴)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d11-7",
+        "title": "تست‌زنی سرعتی QB (تست ۴۵ تا ۶۶)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d11-8",
+        "title": "تست‌زنی سرعتی QB (تست ۶۷ تا ۸۷)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d11-9",
+        "title": "مرور هفتگی جزوه ژنیکوما + ثبت در هبیتیکا",
+        "phase": "مرور",
+        "duration": 25
+      }
+    ]
+  },
+  {
+    "iso": "2027-01-02",
+    "shamsi": "۱۲ دی ۱۴۰۵",
+    "shortDate": "۱۲ دی",
+    "weekday": "شنبه",
+    "type": "shift",
+    "typeLabel": "کشیک سنگین",
+    "timeWindow": "زمان‌های خالی (۳۰ تا ۶۰ دق)",
+    "chapters": "بدون مطالعه رفرنس بکمن",
+    "qbTarget": 0,
+    "review": "مرور عددنامه مامایی",
+    "note": "روز کشیک سنگین — بدون فشار رفرنس؛ فقط مرور عددنامه مامایی در زمان‌های خالی.",
+    "blocks": [
+      {
+        "id": "d12-1",
+        "title": "مرور عددنامه مامایی — بخش ۱",
+        "phase": "مرور",
+        "duration": 20
+      },
+      {
+        "id": "d12-2",
+        "title": "مرور عددنامه مامایی — بخش ۲",
+        "phase": "مرور",
+        "duration": 20
+      },
+      {
+        "id": "d12-3",
+        "title": "مرور فلش نکات عددی و ثبت در هبیتیکا",
+        "phase": "مرور",
+        "duration": 15
+      }
+    ]
+  },
+  {
+    "iso": "2027-01-03",
+    "shamsi": "۱۳ دی ۱۴۰۵",
+    "shortDate": "۱۳ دی",
+    "weekday": "یکشنبه",
+    "type": "postshift",
+    "typeLabel": "پست‌کشیک",
+    "timeWindow": "۱۶:۰۰ تا ۱۸:۳۰",
+    "chapters": "بکمن ۲۰۲۴: فصل‌های ۱۶ و ۱۸",
+    "qbTarget": 69,
+    "review": "",
+    "note": "روز پست‌کشیک — پس از خواب و ریکاوری، با استارت ۵ دقیقه‌ای شروع کنید.",
+    "blocks": [
+      {
+        "id": "d13-1",
+        "title": "مطالعه رفرنس: فصل ۱۶ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d13-2",
+        "title": "مطالعه رفرنس: فصل ۱۸ بکمن (بخش اول)",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d13-3",
+        "title": "تکمیل فصل ۱۸ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d13-4",
+        "title": "تست‌زنی سرعتی QB (تست ۱ تا ۲۳)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d13-5",
+        "title": "تست‌زنی سرعتی QB (تست ۲۴ تا ۴۶)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d13-6",
+        "title": "تست‌زنی سرعتی QB (تست ۴۷ تا ۶۹) + ثبت در هبیتیکا",
+        "phase": "تست QB",
+        "duration": 25
+      }
+    ]
+  },
+  {
+    "iso": "2027-01-04",
+    "shamsi": "۱۴ دی ۱۴۰۵",
+    "shortDate": "۱۴ دی",
+    "weekday": "دوشنبه",
+    "type": "study",
+    "typeLabel": "مطالعه عادی",
+    "timeWindow": "۱۶:۰۰ تا ۱۹:۳۰",
+    "chapters": "بکمن ۲۰۲۴: فصل‌های ۱۹ و ۲۰",
+    "qbTarget": 102,
+    "review": "",
+    "note": "حجم تست بالا (۱۰۲ تست QB) — ریتم سریع و بدون توقف روی درسنامه را حفظ کنید.",
+    "blocks": [
+      {
+        "id": "d14-1",
+        "title": "مطالعه رفرنس: فصل ۱۹ بکمن (بخش اول)",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d14-2",
+        "title": "تکمیل فصل ۱۹ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d14-3",
+        "title": "مطالعه رفرنس: فصل ۲۰ بکمن (بخش اول)",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d14-4",
+        "title": "تکمیل فصل ۲۰ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d14-5",
+        "title": "تست‌زنی سرعتی QB (تست ۱ تا ۲۶)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d14-6",
+        "title": "تست‌زنی سرعتی QB (تست ۲۷ تا ۵۲)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d14-7",
+        "title": "تست‌زنی سرعتی QB (تست ۵۳ تا ۷۷)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d14-8",
+        "title": "تست‌زنی سرعتی QB (تست ۷۸ تا ۱۰۲) + ثبت در هبیتیکا",
+        "phase": "تست QB",
+        "duration": 25
+      }
+    ]
+  },
+  {
+    "iso": "2027-01-05",
+    "shamsi": "۱۵ دی ۱۴۰۵",
+    "shortDate": "۱۵ دی",
+    "weekday": "سه‌شنبه",
+    "type": "gym",
+    "typeLabel": "روز تمرین ورزشی",
+    "timeWindow": "۱۶:۰۰ تا ۱۸:۳۰",
+    "chapters": "بکمن ۲۰۲۴: فصل‌های ۲۱ و ۲۳",
+    "qbTarget": 71,
+    "review": "",
+    "note": "روز تمرین ورزشی — ۶ بلوک فشرده و متمرکز.",
+    "blocks": [
+      {
+        "id": "d15-1",
+        "title": "مطالعه رفرنس: فصل ۲۱ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d15-2",
+        "title": "مطالعه رفرنس: فصل ۲۳ بکمن (بخش اول)",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d15-3",
+        "title": "تکمیل فصل ۲۳ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d15-4",
+        "title": "تست‌زنی سرعتی QB (تست ۱ تا ۲۴)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d15-5",
+        "title": "تست‌زنی سرعتی QB (تست ۲۵ تا ۴۸)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d15-6",
+        "title": "تست‌زنی سرعتی QB (تست ۴۹ تا ۷۱) + ثبت در هبیتیکا",
+        "phase": "تست QB",
+        "duration": 25
+      }
+    ]
+  },
+  {
+    "iso": "2027-01-06",
+    "shamsi": "۱۶ دی ۱۴۰۵",
+    "shortDate": "۱۶ دی",
+    "weekday": "چهارشنبه",
+    "type": "study",
+    "typeLabel": "مطالعه عادی",
+    "timeWindow": "۱۶:۰۰ تا ۱۹:۳۰",
+    "chapters": "بکمن ۲۰۲۴: فصل ۲۲ (قلب و ریه)",
+    "qbTarget": 81,
+    "review": "",
+    "note": "مبحث پرتکرار قلب و ریه در بارداری — روی اندیکاسیون‌ها و تغییرات فیزیولوژیک تمرکز کنید.",
+    "blocks": [
+      {
+        "id": "d16-1",
+        "title": "مطالعه رفرنس: فصل ۲۲ — بیماری‌های قلبی در بارداری",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d16-2",
+        "title": "مطالعه رفرنس: فصل ۲۲ — بیماری‌های ریوی و آسم",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d16-3",
+        "title": "جمع‌بندی جداول و نکات کلیدی فصل ۲۲",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d16-4",
+        "title": "تست‌زنی سرعتی QB (تست ۱ تا ۲۰)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d16-5",
+        "title": "تست‌زنی سرعتی QB (تست ۲۱ تا ۴۰)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d16-6",
+        "title": "تست‌زنی سرعتی QB (تست ۴۱ تا ۶۱)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d16-7",
+        "title": "تست‌زنی سرعتی QB (تست ۶۲ تا ۸۱) + ثبت در هبیتیکا",
+        "phase": "تست QB",
+        "duration": 25
+      }
+    ]
+  },
+  {
+    "iso": "2027-01-07",
+    "shamsi": "۱۷ دی ۱۴۰۵",
+    "shortDate": "۱۷ دی",
+    "weekday": "پنجشنبه",
+    "type": "shift",
+    "typeLabel": "کشیک سنگین",
+    "timeWindow": "زمان‌های خالی (۳۰ تا ۶۰ دق)",
+    "chapters": "بدون مطالعه رفرنس بکمن",
+    "qbTarget": 0,
+    "review": "مرور جزوه ژنیکوما و عددنامه",
+    "note": "روز کشیک سنگین — تمرکز فقط روی مرور ژنیکوما و عددنامه در زمان‌های خالی.",
+    "blocks": [
+      {
+        "id": "d17-1",
+        "title": "مرور سریع جزوه ژنیکوما",
+        "phase": "مرور",
+        "duration": 20
+      },
+      {
+        "id": "d17-2",
+        "title": "مرور عددنامه مامایی",
+        "phase": "مرور",
+        "duration": 20
+      },
+      {
+        "id": "d17-3",
+        "title": "تثبیت اعداد و معیارهای کلیدی + هبیتیکا",
+        "phase": "مرور",
+        "duration": 15
+      }
+    ]
+  },
+  {
+    "iso": "2027-01-08",
+    "shamsi": "۱۸ دی ۱۴۰۵",
+    "shortDate": "۱۸ دی",
+    "weekday": "جمعه",
+    "type": "postshift",
+    "typeLabel": "پست‌کشیک سنگین",
+    "timeWindow": "۱۶:۰۰ تا ۱۸:۰۰",
+    "chapters": "بکمن ۲۰۲۴: فصل ۲۵",
+    "qbTarget": 28,
+    "review": "",
+    "note": "روز پست‌کشیک سنگین (جمعه) — برنامه سبک طراحی شده تا ریکاوری کامل شود؛ پیاده‌روی ملایم Zone 2 اختیاری.",
+    "blocks": [
+      {
+        "id": "d18-1",
+        "title": "مطالعه رفرنس: فصل ۲۵ بکمن (بخش اول)",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d18-2",
+        "title": "تکمیل فصل ۲۵ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d18-3",
+        "title": "تست‌زنی سرعتی QB (تست ۱ تا ۱۴)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d18-4",
+        "title": "تست‌زنی سرعتی QB (تست ۱۵ تا ۲۸) + ثبت در هبیتیکا",
+        "phase": "تست QB",
+        "duration": 25
+      }
+    ]
+  },
+  {
+    "iso": "2027-01-09",
+    "shamsi": "۱۹ دی ۱۴۰۵",
+    "shortDate": "۱۹ دی",
+    "weekday": "شنبه",
+    "type": "study",
+    "typeLabel": "فاز زنان + ژنیکوما",
+    "timeWindow": "۱۶:۰۰ تا ۱۹:۳۰",
+    "chapters": "بکمن ۲۰۲۴: فصل ۲۴",
+    "qbTarget": 69,
+    "review": "مرور هفتگی جزوه ژنیکوما",
+    "note": "شروع دهه سوم و فاز فشرده بیماری‌های زنان — همراه با مرور هفتگی ژنیکوما.",
+    "blocks": [
+      {
+        "id": "d19-1",
+        "title": "مطالعه رفرنس: فصل ۲۴ بکمن (بخش اول)",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d19-2",
+        "title": "مطالعه رفرنس: فصل ۲۴ بکمن (بخش دوم)",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d19-3",
+        "title": "تکمیل نکات کلیدی فصل ۲۴",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d19-4",
+        "title": "تست‌زنی سرعتی QB (تست ۱ تا ۲۳)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d19-5",
+        "title": "تست‌زنی سرعتی QB (تست ۲۴ تا ۴۶)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d19-6",
+        "title": "تست‌زنی سرعتی QB (تست ۴۷ تا ۶۹)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d19-7",
+        "title": "مرور هفتگی جزوه ژنیکوما + ثبت در هبیتیکا",
+        "phase": "مرور",
+        "duration": 25
+      }
+    ]
+  },
+  {
+    "iso": "2027-01-10",
+    "shamsi": "۲۰ دی ۱۴۰۵",
+    "shortDate": "۲۰ دی",
+    "weekday": "یکشنبه",
+    "type": "gym",
+    "typeLabel": "روز تمرین ورزشی",
+    "timeWindow": "۱۶:۰۰ تا ۱۸:۳۰",
+    "chapters": "بکمن ۲۰۲۴: فصل‌های ۲۶ و ۲۷",
+    "qbTarget": 92,
+    "review": "",
+    "note": "روز تمرین ورزشی — مطالعه سریع ۲ فصل و ۴ بلوک تست‌زنی متمرکز.",
+    "blocks": [
+      {
+        "id": "d20-1",
+        "title": "مطالعه رفرنس: فصل ۲۶ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d20-2",
+        "title": "مطالعه رفرنس: فصل ۲۷ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d20-3",
+        "title": "تست‌زنی سرعتی QB (تست ۱ تا ۲۳)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d20-4",
+        "title": "تست‌زنی سرعتی QB (تست ۲۴ تا ۴۶)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d20-5",
+        "title": "تست‌زنی سرعتی QB (تست ۴۷ تا ۶۹)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d20-6",
+        "title": "تست‌زنی سرعتی QB (تست ۷۰ تا ۹۲) + ثبت در هبیتیکا",
+        "phase": "تست QB",
+        "duration": 25
+      }
+    ]
+  },
+  {
+    "iso": "2027-01-11",
+    "shamsi": "۲۱ دی ۱۴۰۵",
+    "shortDate": "۲۱ دی",
+    "weekday": "دوشنبه",
+    "type": "study",
+    "typeLabel": "مطالعه عادی",
+    "timeWindow": "۱۶:۰۰ تا ۱۹:۳۰",
+    "chapters": "بکمن ۲۰۲۴: فصل‌های ۲۸، ۲۹ و ۳۵",
+    "qbTarget": 81,
+    "review": "",
+    "note": "سه فصل مرتبط در یک روز — تک‌دوری بخوانید و تثبیت را به تست‌های QB بسپارید.",
+    "blocks": [
+      {
+        "id": "d21-1",
+        "title": "مطالعه رفرنس: فصل ۲۸ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d21-2",
+        "title": "مطالعه رفرنس: فصل ۲۹ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d21-3",
+        "title": "مطالعه رفرنس: فصل ۳۵ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d21-4",
+        "title": "تست‌زنی سرعتی QB (تست ۱ تا ۲۰)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d21-5",
+        "title": "تست‌زنی سرعتی QB (تست ۲۱ تا ۴۰)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d21-6",
+        "title": "تست‌زنی سرعتی QB (تست ۴۱ تا ۶۱)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d21-7",
+        "title": "تست‌زنی سرعتی QB (تست ۶۲ تا ۸۱) + ثبت در هبیتیکا",
+        "phase": "تست QB",
+        "duration": 25
+      }
+    ]
+  },
+  {
+    "iso": "2027-01-12",
+    "shamsi": "۲۲ دی ۱۴۰۵",
+    "shortDate": "۲۲ دی",
+    "weekday": "سه‌شنبه",
+    "type": "gym",
+    "typeLabel": "روز تمرین ورزشی",
+    "timeWindow": "۱۶:۰۰ تا ۱۸:۳۰",
+    "chapters": "بکمن ۲۰۲۴: فصل‌های ۳۰، ۳۱ و ۳۲",
+    "qbTarget": 77,
+    "review": "",
+    "note": "نکته مهم: فصل‌های ۳۳ و ۳۴ حذفی هستند! امروز روز تمرین ورزشی است.",
+    "blocks": [
+      {
+        "id": "d22-1",
+        "title": "مطالعه رفرنس: فصل ۳۰ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d22-2",
+        "title": "مطالعه رفرنس: فصل ۳۱ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d22-3",
+        "title": "مطالعه رفرنس: فصل ۳۲ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d22-4",
+        "title": "تست‌زنی سرعتی QB (تست ۱ تا ۲۶)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d22-5",
+        "title": "تست‌زنی سرعتی QB (تست ۲۷ تا ۵۲)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d22-6",
+        "title": "تست‌زنی سرعتی QB (تست ۵۳ تا ۷۷) + ثبت در هبیتیکا",
+        "phase": "تست QB",
+        "duration": 25
+      }
+    ]
+  },
+  {
+    "iso": "2027-01-13",
+    "shamsi": "۲۳ دی ۱۴۰۵",
+    "shortDate": "۲۳ دی",
+    "weekday": "چهارشنبه",
+    "type": "study",
+    "typeLabel": "مطالعه + مرور ژنیکوما",
+    "timeWindow": "۱۶:۰۰ تا ۱۹:۳۰",
+    "chapters": "بکمن ۲۰۲۴: فصل‌های ۳۶، ۳۷ و ۳۸ (معادل ۳۴ تا ۳۶ QB)",
+    "qbTarget": 70,
+    "review": "مرور هفتگی جزوه ژنیکوما",
+    "note": "تطبیق شماره‌گذاری: فصل‌های ۳۶ تا ۳۸ بکمن معادل فصل‌های ۳۴ تا ۳۶ در QB هستند.",
+    "blocks": [
+      {
+        "id": "d23-1",
+        "title": "مطالعه رفرنس: فصل ۳۶ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d23-2",
+        "title": "مطالعه رفرنس: فصل ۳۷ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d23-3",
+        "title": "مطالعه رفرنس: فصل ۳۸ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d23-4",
+        "title": "تست‌زنی QB فصل‌های ۳۴ تا ۳۶ (تست ۱ تا ۲۴)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d23-5",
+        "title": "تست‌زنی QB (تست ۲۵ تا ۴۷)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d23-6",
+        "title": "تست‌زنی QB (تست ۴۸ تا ۷۰)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d23-7",
+        "title": "مرور هفتگی جزوه ژنیکوما + ثبت در هبیتیکا",
+        "phase": "مرور",
+        "duration": 25
+      }
+    ]
+  },
+  {
+    "iso": "2027-01-14",
+    "shamsi": "۲۴ دی ۱۴۰۵",
+    "shortDate": "۲۴ دی",
+    "weekday": "پنجشنبه",
+    "type": "intensive",
+    "typeLabel": "مطالعه پربازده",
+    "timeWindow": "۱۵:۳۰ تا ۱۹:۳۰",
+    "chapters": "بکمن ۲۰۲۴: فصل‌های ۳۹ و ۴۰ (معادل ۳۷ و ۳۸ QB)",
+    "qbTarget": 98,
+    "review": "",
+    "note": "فصل‌های ۳۹ و ۴۰ بکمن معادل ۳۷ و ۳۸ QB — با ۴ بلوک رفرنس و ۴ بلوک تست جمع می‌شود.",
+    "blocks": [
+      {
+        "id": "d24-1",
+        "title": "مطالعه رفرنس: فصل ۳۹ بکمن (بخش اول)",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d24-2",
+        "title": "تکمیل فصل ۳۹ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d24-3",
+        "title": "مطالعه رفرنس: فصل ۴۰ بکمن (بخش اول)",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d24-4",
+        "title": "تکمیل فصل ۴۰ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d24-5",
+        "title": "تست‌زنی QB ف ۳۷ و ۳۸ (تست ۱ تا ۲۵)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d24-6",
+        "title": "تست‌زنی سرعتی QB (تست ۲۶ تا ۵۰)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d24-7",
+        "title": "تست‌زنی سرعتی QB (تست ۵۱ تا ۷۴)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d24-8",
+        "title": "تست‌زنی سرعتی QB (تست ۷۵ تا ۹۸) + ثبت در هبیتیکا",
+        "phase": "تست QB",
+        "duration": 25
+      }
+    ]
+  },
+  {
+    "iso": "2027-01-15",
+    "shamsi": "۲۵ دی ۱۴۰۵",
+    "shortDate": "۲۵ دی",
+    "weekday": "جمعه",
+    "type": "intensive",
+    "typeLabel": "جمعه پربازده + Zone 2",
+    "timeWindow": "۱۴:۰۰ تا ۱۹:۰۰",
+    "chapters": "بکمن ۲۰۲۴: فصل‌های ۴۱ و ۴۲ (معادل ۳۹ و ۴۰ QB)",
+    "qbTarget": 94,
+    "review": "",
+    "note": "جمعه پربازده — بین فاز مطالعه و تست‌زنی یک وقفه فعال کاردیو Zone 2 داشته باشید.",
+    "blocks": [
+      {
+        "id": "d25-1",
+        "title": "مطالعه رفرنس: فصل ۴۱ بکمن (بخش اول)",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d25-2",
+        "title": "تکمیل فصل ۴۱ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d25-3",
+        "title": "مطالعه رفرنس: فصل ۴۲ بکمن (بخش اول)",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d25-4",
+        "title": "تکمیل فصل ۴۲ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d25-5",
+        "title": "تست‌زنی QB ف ۳۹ و ۴۰ (تست ۱ تا ۲۴)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d25-6",
+        "title": "تست‌زنی سرعتی QB (تست ۲۵ تا ۴۸)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d25-7",
+        "title": "تست‌زنی سرعتی QB (تست ۴۹ تا ۷۱)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d25-8",
+        "title": "تست‌زنی سرعتی QB (تست ۷۲ تا ۹۴) + ثبت در هبیتیکا",
+        "phase": "تست QB",
+        "duration": 25
+      }
+    ]
+  },
+  {
+    "iso": "2027-01-16",
+    "shamsi": "۲۶ دی ۱۴۰۵",
+    "shortDate": "۲۶ دی",
+    "weekday": "شنبه",
+    "type": "study",
+    "typeLabel": "مطالعه عادی",
+    "timeWindow": "۱۶:۰۰ تا ۱۹:۳۰",
+    "chapters": "بکمن ۲۰۲۴: فصل‌های ۴۳، ۴۴، ۴۵ و ۴۶ (معادل ۴۱ تا ۴۴ QB)",
+    "qbTarget": 86,
+    "review": "",
+    "note": "۴ فصل کوتاه انکولوژی/زنان (معادل ۴۱ تا ۴۴ QB) — مرور متمرکز بر معیارهای تشخیص و درمان.",
+    "blocks": [
+      {
+        "id": "d26-1",
+        "title": "مطالعه رفرنس: فصل‌های ۴۳ و ۴۴ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d26-2",
+        "title": "مطالعه رفرنس: فصل ۴۵ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d26-3",
+        "title": "مطالعه رفرنس: فصل ۴۶ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d26-4",
+        "title": "تست‌زنی QB ف ۴۱ تا ۴۴ (تست ۱ تا ۲۲)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d26-5",
+        "title": "تست‌زنی سرعتی QB (تست ۲۳ تا ۴۴)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d26-6",
+        "title": "تست‌زنی سرعتی QB (تست ۴۵ تا ۶۵)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d26-7",
+        "title": "تست‌زنی سرعتی QB (تست ۶۶ تا ۸۶) + ثبت در هبیتیکا",
+        "phase": "تست QB",
+        "duration": 25
+      }
+    ]
+  },
+  {
+    "iso": "2027-01-17",
+    "shamsi": "۲۷ دی ۱۴۰۵",
+    "shortDate": "۲۷ دی",
+    "weekday": "یکشنبه",
+    "type": "study",
+    "typeLabel": "مطالعه + ASCCP",
+    "timeWindow": "۱۶:۰۰ تا ۱۸:۳۰",
+    "chapters": "بکمن ۲۰۲۴: فصل‌های ۴۷، ۴۸ و ۴۹ (معادل ۴۵ تا ۴۷ QB)",
+    "qbTarget": 102,
+    "review": "مرور کلیدی الگوریتم ASCCP",
+    "note": "مرور دقیق الگوریتم ASCCP (مدیریت نتایج غیرطبیعی پاپ‌اسمیر و HPV) را در بلوک آخر فراموش نکنید.",
+    "blocks": [
+      {
+        "id": "d27-1",
+        "title": "مطالعه رفرنس: فصل‌های ۴۷ و ۴۸ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d27-2",
+        "title": "مطالعه رفرنس: فصل ۴۹ بکمن",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d27-3",
+        "title": "تست‌زنی QB ف ۴۵ تا ۴۷ (تست ۱ تا ۲۶)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d27-4",
+        "title": "تست‌زنی سرعتی QB (تست ۲۷ تا ۵۲)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d27-5",
+        "title": "تست‌زنی سرعتی QB (تست ۵۳ تا ۷۷)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d27-6",
+        "title": "تست‌زنی سرعتی QB (تست ۷۸ تا ۱۰۲)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d27-7",
+        "title": "مرور کلیدی الگوریتم ASCCP + ثبت در هبیتیکا",
+        "phase": "مرور",
+        "duration": 25
+      }
+    ]
+  },
+  {
+    "iso": "2027-01-18",
+    "shamsi": "۲۸ دی ۱۴۰۵",
+    "shortDate": "۲۸ دی",
+    "weekday": "دوشنبه",
+    "type": "milestone",
+    "typeLabel": "اتمام بکمن 🏆",
+    "timeWindow": "۱۶:۰۰ تا ۱۹:۳۰",
+    "chapters": "اتمام بکمن: فصل ۵۰ (معادل فصل ۴۸ QB)",
+    "qbTarget": 68,
+    "review": "پایان و جمع‌بندی کامل ۴۷ فصل بکمن!",
+    "note": "روز خط پایان! با اتمام فصل ۵۰، مطالعه کامل ۴۷ فصل بکمن ۲۰۲۴ را با موفقیت به پایان می‌رسانید.",
+    "blocks": [
+      {
+        "id": "d28-1",
+        "title": "مطالعه رفرنس: فصل ۵۰ بکمن (بخش اول)",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d28-2",
+        "title": "تکمیل فصل ۵۰ بکمن — آخرین فصل!",
+        "phase": "رفرنس",
+        "duration": 25
+      },
+      {
+        "id": "d28-3",
+        "title": "تست‌زنی QB ف ۴۸ (تست ۱ تا ۲۳)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d28-4",
+        "title": "تست‌زنی سرعتی QB (تست ۲۴ تا ۴۶)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d28-5",
+        "title": "تست‌زنی سرعتی QB (تست ۴۷ تا ۶۸)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d28-6",
+        "title": "چک نهایی تمام فصول و نشان‌دار کردن مباحث مروری + هبیتیکا",
+        "phase": "مرور",
+        "duration": 25
+      }
+    ]
+  },
+  {
+    "iso": "2027-01-19",
+    "shamsi": "۲۹ دی ۱۴۰۵",
+    "shortDate": "۲۹ دی",
+    "weekday": "سه‌شنبه",
+    "type": "shift",
+    "typeLabel": "کشیک + مرور آزاد",
+    "timeWindow": "زمان‌های خالی کشیک",
+    "chapters": "جمع‌بندی آزاد (بدون مبحث جدید)",
+    "qbTarget": 0,
+    "review": "مرور ژنیکوما، عددنامه و الگوریتم ASCCP",
+    "note": "روز کشیک سنگین پایانی — فقط مرور سبک نکات فرار و عددنامه در اوقات خالی.",
+    "blocks": [
+      {
+        "id": "d29-1",
+        "title": "مرور کامل عددنامه مامایی",
+        "phase": "مرور",
+        "duration": 20
+      },
+      {
+        "id": "d29-2",
+        "title": "مرور نکات کلیدی ژنیکوما و ASCCP",
+        "phase": "مرور",
+        "duration": 20
+      },
+      {
+        "id": "d29-3",
+        "title": "مرور سریع تست‌های نشان‌دار + هبیتیکا",
+        "phase": "مرور",
+        "duration": 15
+      }
+    ]
+  },
+  {
+    "iso": "2027-01-20",
+    "shamsi": "۳۰ دی ۱۴۰۵",
+    "shortDate": "۳۰ دی",
+    "weekday": "چهارشنبه",
+    "type": "milestone",
+    "typeLabel": "جمع‌بندی نهایی 🎯",
+    "timeWindow": "برنامه آزاد جمع‌بندی",
+    "chapters": "جمع‌بندی نهایی بخش زنان و مامایی",
+    "qbTarget": 0,
+    "review": "مرور تست‌های غلط، الگوریتم‌ها و عددنامه",
+    "note": "روز آخر دی‌ماه — مرور هوشمند تست‌های غلط و نشان‌دار، الگوریتم‌های پرآزمون و آماده‌سازی نهایی.",
+    "blocks": [
+      {
+        "id": "d30-1",
+        "title": "مرور خلاصه‌ها و الگوریتم‌های مامایی (پره‌اکلامپسی، دیابت، خونریزی)",
+        "phase": "مرور",
+        "duration": 25
+      },
+      {
+        "id": "d30-2",
+        "title": "مرور خلاصه‌های زنان و انکولوژی + الگوریتم ASCCP",
+        "phase": "مرور",
+        "duration": 25
+      },
+      {
+        "id": "d30-3",
+        "title": "مرور تست‌های غلط و نشان‌دار QB (پارت ۱)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d30-4",
+        "title": "مرور تست‌های غلط و نشان‌دار QB (پارت ۲)",
+        "phase": "تست QB",
+        "duration": 25
+      },
+      {
+        "id": "d30-5",
+        "title": "مرور نهایی عددنامه و بستن پرونده دی‌ماه + هبیتیکا",
+        "phase": "مرور",
+        "duration": 25
+      }
+    ]
+  }
+];
+
+    const STORAGE_KEY = 'obgyn_study_dey1405_v1';
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 98;
+
+    let state = loadState();
+    let selectedIso = getInitialDayIso();
+    let currentView = 'daily';
+    let currentFilter = 'all';
+
+    // Timer state
+    let timerTotalSec = 25 * 60;
+    let timerLeftSec = 25 * 60;
+    let timerRunning = false;
+    let timerEndTime = null;
+    let timerInterval = null;
+    let timerIsBreak = false;
+    let activeBlockId = null;
+    let activePresetLabel = 'پومودورو استاندارد';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            completedBlocks: parsed.completedBlocks || {},
+            customBlocks: parsed.customBlocks || {},
+            qbDone: parsed.qbDone || {},
+            notes: parsed.notes || {},
+            habitica: parsed.habitica || {},
+            theme: parsed.theme || 'dark',
+            sound: parsed.sound !== undefined ? parsed.sound : true,
+          };
+        }
+      } catch (e) {}
+      return {
+        completedBlocks: {},
+        customBlocks: {},
+        qbDone: {},
+        notes: {},
+        habitica: {},
+        theme: 'dark',
+        sound: true,
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getLocalTodayIso() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getInitialDayIso() {
+      const todayIso = getLocalTodayIso();
+      const exact = SCHEDULE.find(d => d.iso === todayIso);
+      if (exact) return exact.iso;
+      if (todayIso < SCHEDULE[0].iso) return SCHEDULE[0].iso;
+      return SCHEDULE[SCHEDULE.length - 1].iso;
+    }
+
+    function toPersianDigits(val) {
+      return String(val).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    function getDayByIso(iso) {
+      return SCHEDULE.find(d => d.iso === iso) || SCHEDULE[0];
+    }
+
+    function getBlocksForDay(day) {
+      const extras = state.customBlocks[day.iso] || [];
+      return [...day.blocks, ...extras];
+    }
+
+    function getDayCompletion(day) {
+      const blocks = getBlocksForDay(day);
+      if (!blocks.length) return { done: 0, total: 0, pct: 0 };
+      const done = blocks.filter(b => !!state.completedBlocks[b.id]).length;
+      return { done, total: blocks.length, pct: Math.round((done / blocks.length) * 100) };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 3600);
+    }
+
+    // Theme & Settings
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('themeToggle').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', state.theme === 'dark' ? '#0b1120' : '#f1f5f9');
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    }
+
+    function saveSettings() {
+      state.sound = document.getElementById('soundToggle').checked;
+      saveState();
+    }
+
+    // View Switching
+    function switchView(view) {
+      currentView = view;
+      document.getElementById('dailyView').classList.toggle('hidden', view !== 'daily');
+      document.getElementById('dayStripWrap').classList.toggle('hidden', view !== 'daily');
+      document.getElementById('roadmapView').classList.toggle('hidden', view !== 'roadmap');
+      document.getElementById('tabToday').classList.toggle('active', view === 'daily');
+      document.getElementById('tabRoadmap').classList.toggle('active', view === 'roadmap');
+      if (view === 'roadmap') renderRoadmap();
+      else renderDayStrip();
+    }
+
+    function selectDay(iso) {
+      selectedIso = iso;
+      renderDayStrip();
+      renderSelectedDay();
+      if (currentView !== 'daily') switchView('daily');
+    }
+
+    function jumpToToday() {
+      const target = getInitialDayIso();
+      selectedIso = target;
+      switchView('daily');
+      renderDayStrip(true);
+      renderSelectedDay();
+      const todayIso = getLocalTodayIso();
+      if (SCHEDULE.some(d => d.iso === todayIso)) {
+        showToast('برنامه امروز بارگذاری شد');
+      } else {
+        showToast('تاریخ سیستم خارج از بازه ۵ تا ۳۰ دی ۱۴۰۵ است؛ نزدیک‌ترین روز نمایش داده شد');
+      }
+    }
+
+    function stepDay(delta) {
+      const idx = SCHEDULE.findIndex(d => d.iso === selectedIso);
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < SCHEDULE.length) {
+        selectDay(SCHEDULE[nextIdx].iso);
+        scrollSelectedPillIntoView();
+      }
+    }
+
+    function scrollSelectedPillIntoView() {
+      const pill = document.querySelector('.day-pill.selected');
+      if (pill) pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+
+    // Render Day Strip
+    function renderDayStrip(autoScroll = false) {
+      const strip = document.getElementById('dayStrip');
+      const todayIso = getLocalTodayIso();
+      strip.innerHTML = SCHEDULE.map(day => {
+        const comp = getDayCompletion(day);
+        const isSelected = day.iso === selectedIso;
+        const isToday = day.iso === todayIso;
+        return `
+          <button class="day-pill ${isSelected ? 'selected' : ''} ${isToday ? 'is-today' : ''}" onclick="selectDay('${day.iso}')">
+            <span class="wd">${day.weekday}</span>
+            <span class="dt">${day.shortDate}</span>
+            <div class="dot-row">
+              <span class="type-dot dot-${day.type}"></span>
+              ${comp.pct === 100 ? '<span class="pill-done">✓</span>' : `<span style="font-size:0.68rem;color:var(--text-muted);">${toPersianDigits(comp.done)}/${toPersianDigits(comp.total)}</span>`}
+            </div>
+          </button>
+        `;
+      }).join('');
+      if (autoScroll) setTimeout(scrollSelectedPillIntoView, 60);
+    }
+
+    function phaseClass(phase) {
+      if (phase === 'رفرنس') return 'phase-ref';
+      if (phase === 'تست QB') return 'phase-qb';
+      if (phase === 'مرور') return 'phase-rev';
+      return 'phase-custom';
+    }
+
+    // Render Selected Day
+    function renderSelectedDay() {
+      const day = getDayByIso(selectedIso);
+      const todayIso = getLocalTodayIso();
+      const blocks = getBlocksForDay(day);
+      const comp = getDayCompletion(day);
+
+      document.getElementById('dayHeading').innerHTML = `
+        <span>${day.weekday} ${day.shamsi}</span>
+        <span class="badge badge-${day.type}">${day.typeLabel}</span>
+        ${day.iso === todayIso ? '<span class="badge badge-gym">📍 امروز</span>' : ''}
+      `;
+      document.getElementById('daySubDate').textContent = `تاریخ میلادی: ${day.iso}`;
+
+      const totalMin = blocks.reduce((acc, b) => acc + (b.duration || 25), 0);
+      const hrs = Math.floor(totalMin / 60);
+      const rem = totalMin % 60;
+      const durText = hrs > 0 ? `${toPersianDigits(hrs)} ساعت${rem ? ' و ' + toPersianDigits(rem) + ' دقیقه' : ''}` : `${toPersianDigits(rem)} دقیقه`;
+      document.getElementById('totalMinutesBadge').textContent = `${toPersianDigits(blocks.length)} بلوک • ${durText} مطالعه خالص`;
+
+      document.getElementById('dayMetaGrid').innerHTML = `
+        <div class="meta-box">
+          <span class="k">📚 مبحث و رفرنس</span>
+          <div class="v">${day.chapters}</div>
+        </div>
+        <div class="meta-box">
+          <span class="k">⏰ بازه پیشنهادی</span>
+          <div class="v">${day.timeWindow}</div>
+        </div>
+        <div class="meta-box">
+          <span class="k">🧪 هدف تست‌زنی</span>
+          <div class="v">${day.qbTarget > 0 ? toPersianDigits(day.qbTarget) + ' تست QB' : (day.review || 'مرور سبک')}</div>
+        </div>
+      `;
+
+      const callout = document.getElementById('dayCallout');
+      callout.className = 'callout' + (day.type === 'shift' ? ' shift-callout' : '');
+      callout.innerHTML = `${day.review ? '<strong>مرور کلیدی:</strong> ' + day.review + ' — ' : ''}${day.note}`;
+
+      document.getElementById('dayProgressText').textContent = `${toPersianDigits(comp.done)} از ${toPersianDigits(comp.total)} بلوک (${toPersianDigits(comp.pct)}٪)`;
+      document.getElementById('dayProgressBar').style.width = `${comp.pct}%`;
+
+      const listEl = document.getElementById('blocksList');
+      listEl.innerHTML = blocks.map((b, i) => {
+        const done = !!state.completedBlocks[b.id];
+        const isRunningThis = activeBlockId === b.id;
+        const isCustom = b.custom === true;
+        return `
+          <div class="block-item ${done ? 'done' : ''} ${isRunningThis ? 'active-running' : ''}">
+            <div class="block-left">
+              <button class="check-btn" onclick="toggleBlock('${b.id}')" aria-label="تکمیل بلوک">${done ? '✓' : ''}</button>
+              <div class="block-info">
+                <div class="block-title">${toPersianDigits(i + 1)}. ${escapeHtml(b.title)}</div>
+                <div class="block-sub">
+                  <span class="phase-tag ${phaseClass(b.phase)}">${b.phase}</span>
+                  <span>⏱ ${toPersianDigits(b.duration)} دقیقه</span>
+                </div>
+              </div>
+            </div>
+            <div class="block-actions">
+              <button class="btn btn-sm ${isRunningThis ? 'btn-primary' : ''}" onclick="loadBlockToTimer('${b.id}', '${escapeAttr(b.title)}', ${b.duration})">
+                ${isRunningThis && timerRunning ? '⏳ در حال اجرا' : '▶ تایمر'}
+              </button>
+              ${isCustom ? `<button class="btn btn-sm btn-ghost" onclick="deleteCustomBlock('${day.iso}', '${b.id}')" title="حذف بلوک">✕</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // QB Panel
+      const qbDone = state.qbDone[day.iso] || 0;
+      const qbTarget = day.qbTarget || 0;
+      document.getElementById('qbCounterLabel').textContent = qbTarget > 0
+        ? `${toPersianDigits(qbDone)} / ${toPersianDigits(qbTarget)} تست`
+        : `${toPersianDigits(qbDone)} تست آزاد`;
+      const qbPct = qbTarget > 0 ? Math.min(100, Math.round((qbDone / qbTarget) * 100)) : (qbDone > 0 ? 100 : 0);
+      document.getElementById('qbProgressBar').style.width = `${qbPct}%`;
+
+      // Notes & Habitica
+      document.getElementById('dayNotes').value = state.notes[day.iso] || '';
+      document.getElementById('habiticaCheck').checked = !!state.habitica[day.iso];
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function escapeAttr(str) {
+      return str.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    function toggleBlock(blockId) {
+      state.completedBlocks[blockId] = !state.completedBlocks[blockId];
+      saveState();
+      renderSelectedDay();
+      renderDayStrip();
+    }
+
+    function addCustomBlock(e) {
+      e.preventDefault();
+      const titleInput = document.getElementById('customBlockTitle');
+      const minInput = document.getElementById('customBlockMin');
+      const title = titleInput.value.trim();
+      const duration = Math.max(5, Math.min(120, parseInt(minInput.value, 10) || 25));
+      if (!title) return;
+      if (!state.customBlocks[selectedIso]) state.customBlocks[selectedIso] = [];
+      state.customBlocks[selectedIso].push({
+        id: 'custom-' + Date.now(),
+        title,
+        phase: 'دلخواه',
+        duration,
+        custom: true,
+      });
+      titleInput.value = '';
+      saveState();
+      renderSelectedDay();
+      renderDayStrip();
+      showToast('بلوک جدید اضافه شد');
+    }
+
+    function deleteCustomBlock(iso, id) {
+      if (!state.customBlocks[iso]) return;
+      state.customBlocks[iso] = state.customBlocks[iso].filter(b => b.id !== id);
+      delete state.completedBlocks[id];
+      if (activeBlockId === id) activeBlockId = null;
+      saveState();
+      renderSelectedDay();
+      renderDayStrip();
+    }
+
+    function adjustQB(delta) {
+      const cur = state.qbDone[selectedIso] || 0;
+      state.qbDone[selectedIso] = Math.max(0, cur + delta);
+      saveState();
+      renderSelectedDay();
+    }
+
+    function setQBTargetDone() {
+      const day = getDayByIso(selectedIso);
+      if (day.qbTarget > 0) {
+        state.qbDone[selectedIso] = day.qbTarget;
+        saveState();
+        renderSelectedDay();
+        showToast('هدف تست QB امروز کامل ثبت شد 🎯');
+      }
+    }
+
+    function saveNote() {
+      state.notes[selectedIso] = document.getElementById('dayNotes').value;
+      saveState();
+    }
+
+    function toggleHabitica() {
+      state.habitica[selectedIso] = document.getElementById('habiticaCheck').checked;
+      saveState();
+      if (state.habitica[selectedIso]) showToast('تیک ثبت در Habitica زده شد! ⚔️');
+    }
+
+    // ================= TIMER ENGINE =================
+    function formatTimer(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const display = formatTimer(timerLeftSec);
+      document.getElementById('timerDisplay').textContent = display;
+      const ratio = timerTotalSec > 0 ? (timerLeftSec / timerTotalSec) : 0;
+      const offset = RING_CIRCUMFERENCE * (1 - ratio);
+      const ring = document.getElementById('ringProgress');
+      ring.style.strokeDashoffset = offset;
+      ring.style.stroke = timerIsBreak ? 'var(--blue)' : 'var(--accent)';
+
+      const startBtn = document.getElementById('startPauseBtn');
+      startBtn.textContent = timerRunning ? '⏸ توقف موقت' : (timerLeftSec < timerTotalSec ? '▶ ادامه تایمر' : '▶ شروع تایمر');
+
+      document.getElementById('timerStatus').textContent = timerRunning
+        ? (timerIsBreak ? 'در حال استراحت...' : 'تمرکز عمیق در جریان است')
+        : (timerLeftSec === 0 ? 'پایان یافت!' : 'آماده شروع');
+
+      document.getElementById('completeActiveBtn').style.display = activeBlockId ? 'inline-flex' : 'none';
+
+      if (timerRunning) {
+        document.title = `${display} ⏱️ ${activePresetLabel}`;
+      } else {
+        document.title = 'داشبورد مطالعه زنان — دی ۱۴۰۵';
+      }
+    }
+
+    function setPreset(minutes, label, isBreak) {
+      stopTimerInternal();
+      timerTotalSec = minutes * 60;
+      timerLeftSec = timerTotalSec;
+      timerIsBreak = isBreak;
+      activeBlockId = null;
+      activePresetLabel = label;
+      document.getElementById('activeBlockLabel').textContent = label;
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.label === label);
+      });
+      updateTimerUI();
+      renderSelectedDay();
+    }
+
+    function loadBlockToTimer(id, title, duration) {
+      stopTimerInternal();
+      activeBlockId = id;
+      timerIsBreak = false;
+      timerTotalSec = (duration || 25) * 60;
+      timerLeftSec = timerTotalSec;
+      activePresetLabel = title;
+      document.getElementById('activeBlockLabel').textContent = `${title} (${toPersianDigits(duration)} دقیقه)`;
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      startTimerInternal();
+      renderSelectedDay();
+      if (window.innerWidth <= 900) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function toggleTimer() {
+      if (timerRunning) {
+        stopTimerInternal();
+      } else {
+        if (timerLeftSec <= 0) timerLeftSec = timerTotalSec;
+        startTimerInternal();
+      }
+      renderSelectedDay();
+    }
+
+    function startTimerInternal() {
+      timerRunning = true;
+      timerEndTime = Date.now() + timerLeftSec * 1000;
+      clearInterval(timerInterval);
+      timerInterval = setInterval(tickTimer, 250);
+      updateTimerUI();
+    }
+
+    function stopTimerInternal() {
+      timerRunning = false;
+      clearInterval(timerInterval);
+      timerInterval = null;
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      stopTimerInternal();
+      timerLeftSec = timerTotalSec;
+      updateTimerUI();
+    }
+
+    function tickTimer() {
+      const remaining = Math.max(0, Math.ceil((timerEndTime - Date.now()) / 1000));
+      if (remaining !== timerLeftSec) {
+        timerLeftSec = remaining;
+        updateTimerUI();
+      }
+      if (timerLeftSec <= 0) {
+        stopTimerInternal();
+        onTimerFinished();
+      }
+    }
+
+    function onTimerFinished() {
+      if (state.sound) playChime();
+      if (activeBlockId && !timerIsBreak) {
+        state.completedBlocks[activeBlockId] = true;
+        saveState();
+        renderSelectedDay();
+        renderDayStrip();
+        showToast('آفرین! بلوک کامل شد 🎉 استراحت ۵ دقیقه‌ای آماده شد');
+        setPreset(5, 'استراحت کوتاه', true);
+      } else if (timerIsBreak) {
+        showToast('زمان استراحت تمام شد! آماده بلوک بعدی؟ 💪');
+        setPreset(25, 'پومودورو استاندارد', false);
+      } else {
+        showToast('تایمر به پایان رسید! ⏱️');
+      }
+    }
+
+    function completeActiveBlock() {
+      if (!activeBlockId) return;
+      state.completedBlocks[activeBlockId] = true;
+      saveState();
+      stopTimerInternal();
+      activeBlockId = null;
+      renderSelectedDay();
+      renderDayStrip();
+      showToast('بلوک تکمیل شد ✓ استراحت ۵ دقیقه‌ای انتخاب شد');
+      setPreset(5, 'استراحت کوتاه', true);
+    }
+
+    function playChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + idx * 0.16 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.16 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.16);
+          osc.stop(ctx.currentTime + idx * 0.16 + 0.5);
+        });
+      } catch (e) {}
+    }
+
+    // ================= ROADMAP VIEW =================
+    function setFilter(f, btnEl) {
+      currentFilter = f;
+      document.querySelectorAll('.filter-row .btn').forEach(b => b.classList.remove('btn-primary'));
+      if (btnEl) btnEl.classList.add('btn-primary');
+      renderRoadmap();
+    }
+
+    function renderRoadmap() {
+      let totalBlocks = 0;
+      let doneBlocks = 0;
+      let totalQBTarget = 0;
+      let totalQBDone = 0;
+      let completedDays = 0;
+
+      SCHEDULE.forEach(d => {
+        const c = getDayCompletion(d);
+        totalBlocks += c.total;
+        doneBlocks += c.done;
+        totalQBTarget += d.qbTarget;
+        totalQBDone += (state.qbDone[d.iso] || 0);
+        if (c.total > 0 && c.done === c.total) completedDays++;
+      });
+
+      const overallPct = totalBlocks ? Math.round((doneBlocks / totalBlocks) * 100) : 0;
+
+      document.getElementById('monthlyStats').innerHTML = `
+        <div class="stat-card">
+          <div class="label">پیشرفت کل بلوک‌های دی‌ماه</div>
+          <div class="value" style="color:var(--accent);">${toPersianDigits(overallPct)}٪</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);">${toPersianDigits(doneBlocks)} از ${toPersianDigits(totalBlocks)} بلوک</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">تست‌های QB ثبت‌شده</div>
+          <div class="value" style="color:var(--purple);">${toPersianDigits(totalQBDone)}</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);">از هدف ${toPersianDigits(totalQBTarget)} تست</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">روزهای کامل‌شده</div>
+          <div class="value" style="color:var(--blue);">${toPersianDigits(completedDays)} / ${toPersianDigits(SCHEDULE.length)}</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);">۵ تا ۳۰ دی ۱۴۰۵</div>
+        </div>
+      `;
+
+      const todayIso = getLocalTodayIso();
+      const filtered = SCHEDULE.filter(day => {
+        if (currentFilter === 'all') return true;
+        if (currentFilter === 'remaining') return getDayCompletion(day).pct < 100;
+        return day.type === currentFilter;
+      });
+
+      document.getElementById('roadmapGrid').innerHTML = filtered.map(day => {
+        const comp = getDayCompletion(day);
+        const isToday = day.iso === todayIso;
+        return `
+          <div class="road-card ${isToday ? 'is-today' : ''}" onclick="selectDay('${day.iso}')">
+            <div>
+              <div class="road-top">
+                <span class="road-date">${day.weekday} ${day.shamsi} ${isToday ? '📍' : ''}</span>
+                <span class="badge badge-${day.type}">${day.typeLabel}</span>
+              </div>
+              <div class="road-chapters" style="margin-top:8px;">${day.chapters}</div>
+              ${day.qbTarget > 0 ? `<div style="font-size:0.76rem;color:var(--purple);margin-top:4px;font-weight:600;">🎯 ${toPersianDigits(day.qbTarget)} تست QB</div>` : ''}
+              ${day.review ? `<div style="font-size:0.76rem;color:var(--amber);margin-top:3px;">★ ${day.review}</div>` : ''}
+            </div>
+            <div>
+              <div class="progress-track" style="height:6px;margin-bottom:6px;">
+                <div class="progress-fill" style="width:${comp.pct}%"></div>
+              </div>
+              <div class="road-foot">
+                <span>${day.timeWindow}</span>
+                <span style="font-weight:700;color:${comp.pct === 100 ? 'var(--accent)' : 'var(--text-muted)'};">${toPersianDigits(comp.done)}/${toPersianDigits(comp.total)} بلوک</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ================= BACKUP =================
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `obgyn-study-backup-${getLocalTodayIso()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('فایل بکاپ دانلود شد');
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const data = JSON.parse(e.target.result);
+          state = { ...state, ...data };
+          saveState();
+          applyTheme();
+          renderDayStrip();
+          renderSelectedDay();
+          if (currentView === 'roadmap') renderRoadmap();
+          showToast('بکاپ با موفقیت بازیابی شد ✓');
+        } catch (err) {
+          showToast('فایل بکاپ معتبر نیست');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // ================= INIT =================
+    document.getElementById('soundToggle').checked = state.sound;
+    applyTheme();
+    renderDayStrip(true);
+    renderSelectedDay();
+    updateTimerUI();
+  </script>
+</body>
+</html>
